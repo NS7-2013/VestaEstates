@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VestaEstates — Ko'chmas mulk tahlili va boshqaruvi</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232952ff'/><path d='M16 7L7 14.5V25h6v-6h6v6h6V14.5L16 7z' fill='white'/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <a href="#top" class="brand">
+      <div class="brand-logo">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1v-9.5z"/>
+        </svg>
+      </div>
+      <span>VestaEstates</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#sec-overview" class="nav-btn active">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span data-i18n="nav_dashboard">Boshqaruv</span>
+      </a>
+      <a href="#sec-properties" class="nav-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg>
+        <span data-i18n="nav_properties">Mulklar</span>
+      </a>
+      <a href="#sec-analytics" class="nav-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 9l-5 5-4-4-4 4"/></svg>
+        <span data-i18n="nav_analytics">Tahlil</span>
+      </a>
+      <a href="#sec-agents" class="nav-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span data-i18n="nav_agents">Agentlar</span>
+      </a>
+      <a href="#sec-transactions" class="nav-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        <span data-i18n="nav_tx">To'lovlar</span>
+      </a>
+    </nav>
+
+    <div class="nav-right">
+      <div class="lang-switcher">
+        <button class="lang-btn active" data-lang="uz">UZ</button>
+        <button class="lang-btn" data-lang="ru">RU</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+      <div class="avatar" title="Admin">
+        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="User">
+      </div>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">☰</button>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+
+    <!-- 1. TEZKOR KPI KARTALAR (4 TA) -->
+    <section class="kpi-strip">
+      <div class="card kpi-mini">
+        <div class="kpi-icon blue">💰</div>
+        <div>
+          <small data-i18n="kpi_rev">Oylik daromad</small>
+          <strong>$96,437 <span class="badge-green">+12.5%</span></strong>
+        </div>
+      </div>
+      <div class="card kpi-mini">
+        <div class="kpi-icon pink">🏢</div>
+        <div>
+          <small data-i18n="kpi_props">Jami obyektlar</small>
+          <strong>74 <span class="muted" data-i18n="units">ta bino</span></strong>
+        </div>
+      </div>
+      <div class="card kpi-mini">
+        <div class="kpi-icon green">📈</div>
+        <div>
+          <small data-i18n="kpi_occ">O'rtacha bandlik</small>
+          <strong>87.4% <span class="badge-green">+4.2%</span></strong>
+        </div>
+      </div>
+      <div class="card kpi-mini">
+        <div class="kpi-icon orange">🤝</div>
+        <div>
+          <small data-i18n="kpi_deals">Faol shartnomalar</small>
+          <strong>46 <span class="badge-orange">+8</span></strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ASOSIY BENTO GRID (DAROMAD + MULKLAR SHARHI) -->
+    <section id="sec-overview" class="bento-top">
+      <!-- Revenue Card -->
+      <div class="card revenue-card">
+        <div class="card-header">
+          <h3 data-i18n="revenue_title">Daromad</h3>
+          <span class="dots">•••</span>
+        </div>
+        <div class="revenue-amount">$96,437</div>
+        <div class="revenue-trend">
+          <span class="badge-green">+12.5%</span>
+          <span class="muted" data-i18n="vs_last_week">o'tgan haftaga nisbatan</span>
+        </div>
+
+        <div class="bar-chart">
+          <div class="bar-col"><div class="bar" style="height: 45%"></div><span data-i18n="mon">Du</span></div>
+          <div class="bar-col"><div class="bar" style="height: 38%"></div><span data-i18n="tue">Se</span></div>
+          <div class="bar-col"><div class="bar" style="height: 62%"></div><span data-i18n="wed">Ch</span></div>
+          <div class="bar-col"><div class="bar" style="height: 48%"></div><span data-i18n="thu">Pa</span></div>
+          <div class="bar-col active">
+            <div class="bar" style="height: 88%"><span class="bar-tip">$32k</span></div>
+            <span data-i18n="fri">Ju</span>
+          </div>
+          <div class="bar-col"><div class="bar" style="height: 42%"></div><span data-i18n="sat">Sh</span></div>
+          <div class="bar-col"><div class="bar" style="height: 55%"></div><span data-i18n="sun">Ya</span></div>
+        </div>
+      </div>
+
+      <!-- Featured Property Overview -->
+      <div class="card overview-card">
+        <div class="card-header">
+          <h3 data-i18n="property_overview">Top mulklar sharhi</h3>
+          <a href="#sec-properties" class="icon-btn" title="Barchasi">⇄</a>
+        </div>
+        <div class="property-grid three-col" id="featuredProperties"></div>
+      </div>
+    </section>
+
+    <!-- 3. BENTO BOTTOM (BANDLIK + BOZOR TENDENSIYALARI + YETAKCHI AGENTLAR) -->
+    <section id="sec-analytics" class="bento-bottom">
+      <!-- Occupancy Rate -->
+      <div class="card occupancy-card">
+        <div class="card-header">
+          <h3 data-i18n="occupancy_rate">Bandlik darajasi</h3>
+          <span class="dots">•••</span>
+        </div>
+        <div class="occupancy-body">
+          <div class="donut-wrap">
+            <svg viewBox="0 0 36 36" class="donut">
+              <circle cx="18" cy="18" r="15.915" fill="transparent" stroke="#e2e8f0" stroke-width="3.2"></circle>
+              <circle cx="18" cy="18" r="15.915" fill="transparent" stroke="#ff3b8d" stroke-width="3.2" stroke-dasharray="62 38" stroke-dashoffset="25"></circle>
+              <circle cx="18" cy="18" r="15.915" fill="transparent" stroke="#10b981" stroke-width="3.2" stroke-dasharray="25 75" stroke-dashoffset="63"></circle>
+            </svg>
+            <div class="donut-center">
+              <strong>74</strong>
+              <span data-i18n="houses">Uylar</span>
+            </div>
+          </div>
+          <div class="occupancy-legend">
+            <div class="legend-item">
+              <span class="dot pink"></span>
+              <div><small data-i18n="rented">Ijarada</small><strong>62%</strong></div>
+            </div>
+            <div class="legend-item">
+              <span class="dot green"></span>
+              <div><small data-i18n="maintenance">Ta'mirda</small><strong>25%</strong></div>
+            </div>
+            <div class="legend-item">
+              <span class="dot gray"></span>
+              <div><small data-i18n="vacant">Bo'sh</small><strong>13%</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Market Trends -->
+      <div class="card trends-card">
+        <div class="card-header">
+          <h3 data-i18n="market_trends">Bozor tendensiyalari</h3>
+          <span class="expand-icon">↗</span>
+        </div>
+        <div class="trend-visual">
+          <svg viewBox="0 0 300 100" class="trend-svg">
+            <defs>
+              <linearGradient id="trendGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#ff3b8d" stop-opacity="0.25"/>
+                <stop offset="100%" stop-color="#2952ff" stop-opacity="0.25"/>
+              </linearGradient>
+            </defs>
+            <path d="M10,60 Q60,80 110,45 T210,55 T290,30 L290,85 Q210,75 150,85 T10,80 Z" fill="url(#trendGrad)"/>
+            <path d="M10,60 Q60,80 110,45 T210,55 T290,30" fill="none" stroke="#ff3b8d" stroke-width="2.5"/>
+            <path d="M10,80 Q80,65 150,85 T290,75" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4"/>
+            <circle cx="150" cy="48" r="4" fill="#1e293b"/>
+          </svg>
+          <div class="trend-months">
+            <span>2025</span><span data-i18n="jan">Yan</span><span class="pill-dark">Feb</span><span data-i18n="mar">Mar</span>
+          </div>
+        </div>
+        <div class="trend-footer">
+          <div>
+            <small data-i18n="avg_2025">2025 o'rtacha</small>
+            <div><strong>$350,875</strong> <span class="badge-green">+9%</span></div>
+          </div>
+          <div>
+            <small data-i18n="avg_2026">2026 o'rtacha</small>
+            <div><strong>$290,475</strong> <span class="badge-red">-5%</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lead Performing Agents -->
+      <div class="card agents-card">
+        <div class="card-header">
+          <h3 data-i18n="lead_agents">Yetakchi agentlar</h3>
+          <span class="dots">•••</span>
+        </div>
+        <div class="agent-list">
+          <div class="agent-box">
+            <div class="agent-info">
+              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=100&q=80" alt="Emily">
+              <div>
+                <strong>Emily Gray <span class="tag-top">★ Top</span></strong>
+                <small class="muted">13 closed • 16 projected</small>
+              </div>
+              <span class="agent-val">$421,378</span>
+            </div>
+            <div class="segment-bar green-seg" data-filled="16" data-total="20"></div>
+          </div>
+
+          <div class="agent-box">
+            <div class="agent-info">
+              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80" alt="Bruce">
+              <div>
+                <strong>Bruce Walker</strong>
+                <small class="muted">7 closed • 15 projected</small>
+              </div>
+              <span class="agent-val">$242,491</span>
+            </div>
+            <div class="segment-bar blue-seg" data-filled="11" data-total="20"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BARCHA MULKLAR KATALOGI (QIDIRUV VA QO'SHISH BILAN) -->
+    <section id="sec-properties" class="section-block">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="all_properties">Barcha ko'chmas mulklar katalogi</h2>
+          <p class="muted" data-i18n="prop_subtitle">Faol obyektlarni boshqaring, filtrlang va yangi e'lon qo'shing</p>
+        </div>
+        <button class="btn-primary" id="openAddModal" data-i18n="add_property">+ Yangi mulk qo'shish</button>
+      </div>
+
+      <div class="filter-bar">
+        <input type="text" id="searchInput" data-i18n-placeholder="search_placeholder" placeholder="Nomi yoki manzil bo'yicha qidirish...">
+        <select id="statusFilter">
+          <option value="all" data-i18n="filter_all">Barcha holatlar</option>
+          <option value="offer" data-i18n="status_offer">Taklif ostida</option>
+          <option value="rented" data-i18n="status_rented">Ijarada</option>
+          <option value="vacant" data-i18n="status_vacant">Bo'sh</option>
+        </select>
+      </div>
+
+      <div class="property-grid catalog-grid" id="allPropertiesGrid"></div>
+    </section>
+
+    <!-- 5. AGENTLAR JAMOASI VA REYTING -->
+    <section id="sec-agents" class="section-block">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="our_agents">Jamoa va Agentlar reytingi</h2>
+          <p class="muted" data-i18n="agents_sub">Mutaxassislarning savdo ko'rsatkichlari va faol bitimlari</p>
+        </div>
+      </div>
+
+      <div class="agents-full-grid">
+        <div class="card agent-profile-card">
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80" alt="Emily Gray">
+          <h3>Emily Gray</h3>
+          <span class="badge-orange">★ Top Performer</span>
+          <p class="muted">Senior Luxury Broker</p>
+          <div class="agent-stats">
+            <div><strong data-i18n="sales">Savdo</strong><span>$421,378</span></div>
+            <div><strong data-i18n="deals">Bitimlar</strong><span>29</span></div>
+          </div>
+        </div>
+
+        <div class="card agent-profile-card">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80" alt="Bruce Walker">
+          <h3>Bruce Walker</h3>
+          <span class="badge-green">Active</span>
+          <p class="muted">Commercial Specialist</p>
+          <div class="agent-stats">
+            <div><strong data-i18n="sales">Savdo</strong><span>$242,491</span></div>
+            <div><strong data-i18n="deals">Bitimlar</strong><span>22</span></div>
+          </div>
+        </div>
+
+        <div class="card agent-profile-card">
+          <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80" alt="Clara Ross">
+          <h3>Clara Ross</h3>
+          <span class="badge-green">Active</span>
+          <p class="muted">Residential Advisor</p>
+          <div class="agent-stats">
+            <div><strong data-i18n="sales">Savdo</strong><span>$198,600</span></div>
+            <div><strong data-i18n="deals">Bitimlar</strong><span>18</span></div>
+          </div>
+        </div>
+
+        <div class="card agent-profile-card">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" alt="Liam Vance">
+          <h3>Liam Vance</h3>
+          <span class="badge-green">Active</span>
+          <p class="muted">Investment Consultant</p>
+          <div class="agent-stats">
+            <div><strong data-i18n="sales">Savdo</strong><span>$175,200</span></div>
+            <div><strong data-i18n="deals">Bitimlar</strong><span>15</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. MOLIYAVIY OPERATSIYALAR JADVALI + UCHRASHUVLAR -->
+    <section id="sec-transactions" class="bottom-split">
+      <div class="card table-card">
+        <div class="card-header">
+          <h3 data-i18n="recent_tx">So'nggi moliyaviy operatsiyalar</h3>
+          <span class="badge-green">+18.4% YoY</span>
+        </div>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-i18n="th_property">Mulk nomi</th>
+                <th data-i18n="th_tenant">Mijoz</th>
+                <th data-i18n="th_date">Sana</th>
+                <th data-i18n="th_amount">Summa</th>
+                <th data-i18n="th_status">Holati</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Azure Horizon Villa</strong></td>
+                <td>Daniel Carter</td>
+                <td>10.12.2026</td>
+                <td>$5,400</td>
+                <td><span class="badge-green" data-i18n="paid">To'langan</span></td>
+              </tr>
+              <tr>
+                <td><strong>The Cedar Pavilion</strong></td>
+                <td>Sophia Lin</td>
+                <td>08.12.2026</td>
+                <td>$4,800</td>
+                <td><span class="badge-green" data-i18n="paid">To'langan</span></td>
+              </tr>
+              <tr>
+                <td><strong>Metropolitan Edge</strong></td>
+                <td>Marcus Vance</td>
+                <td>05.12.2026</td>
+                <td>$3,200</td>
+                <td><span class="badge-orange" data-i18n="pending">Kutilmoqda</span></td>
+              </tr>
+              <tr>
+                <td><strong>Glasshouse Residence</strong></td>
+                <td>Elena Rostova</td>
+                <td>02.12.2026</td>
+                <td>$6,900</td>
+                <td><span class="badge-green" data-i18n="paid">To'langan</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Bugungi uchrashuvlar -->
+      <div class="card schedule-card">
+        <div class="card-header">
+          <h3 data-i18n="upcoming_viewings">Bugungi ko'riklar jadvali</h3>
+          <span class="dots">•••</span>
+        </div>
+        <div class="viewing-list">
+          <div class="viewing-item">
+            <span class="time-pill">11:30</span>
+            <div>
+              <strong>Azure Horizon Villa</strong>
+              <small class="muted">Mijoz: Bekzod Alimov</small>
+            </div>
+          </div>
+          <div class="viewing-item">
+            <span class="time-pill">14:00</span>
+            <div>
+              <strong>The Cedar Pavilion</strong>
+              <small class="muted">Mijoz: Anna Smirnova</small>
+            </div>
+          </div>
+          <div class="viewing-item">
+            <span class="time-pill">16:45</span>
+            <div>
+              <strong>Skyline Penthouse</strong>
+              <small class="muted">Mijoz: David Miller</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL OYNA -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-box" id="modalContent"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
